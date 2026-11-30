@@ -1,0 +1,1754 @@
+{
+    "groups":  [
+                   "AOKC 2026"
+               ],
+    "teams":  [
+                  {
+                      "id":  "aokc26t1",
+                      "name":  "中華隊",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t2",
+                      "name":  "香港",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t3",
+                      "name":  "日本",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t4",
+                      "name":  "紐西蘭",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t5",
+                      "name":  "澳洲",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t6",
+                      "name":  "印度",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t7",
+                      "name":  "韓國",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t8",
+                      "name":  "馬來西亞",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t9",
+                      "name":  "中國",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t10",
+                      "name":  "泰國",
+                      "group":  "AOKC 2026"
+                  },
+                  {
+                      "id":  "aokc26t11",
+                      "name":  "澳門",
+                      "group":  "AOKC 2026"
+                  }
+              ],
+    "players":  [
+                    {
+                        "id":  "aokc26p1",
+                        "teamId":  "aokc26t1",
+                        "no":  "1",
+                        "name":  "林雅雯",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p2",
+                        "teamId":  "aokc26t1",
+                        "no":  "4",
+                        "name":  "李雅琪",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p3",
+                        "teamId":  "aokc26t1",
+                        "no":  "5",
+                        "name":  "郭凱薰",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p4",
+                        "teamId":  "aokc26t1",
+                        "no":  "6",
+                        "name":  "吳俞如",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p5",
+                        "teamId":  "aokc26t1",
+                        "no":  "7",
+                        "name":  "蘇飛乙",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p6",
+                        "teamId":  "aokc26t1",
+                        "no":  "8",
+                        "name":  "高鈺淳",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p7",
+                        "teamId":  "aokc26t1",
+                        "no":  "9",
+                        "name":  "羅凱葉",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p8",
+                        "teamId":  "aokc26t1",
+                        "no":  "11",
+                        "name":  "陳遠豪",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p9",
+                        "teamId":  "aokc26t1",
+                        "no":  "12",
+                        "name":  "張傑勝",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p10",
+                        "teamId":  "aokc26t1",
+                        "no":  "13",
+                        "name":  "邱紹恩",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p11",
+                        "teamId":  "aokc26t1",
+                        "no":  "16",
+                        "name":  "張宸瑋",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p12",
+                        "teamId":  "aokc26t1",
+                        "no":  "17",
+                        "name":  "林品維",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p13",
+                        "teamId":  "aokc26t1",
+                        "no":  "19",
+                        "name":  "黃子堯",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p14",
+                        "teamId":  "aokc26t1",
+                        "no":  "20",
+                        "name":  "楊恩雨",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p15",
+                        "teamId":  "aokc26t2",
+                        "no":  "3",
+                        "name":  "Yee Lam CHAN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p16",
+                        "teamId":  "aokc26t2",
+                        "no":  "6",
+                        "name":  "Tsz Lam YU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p17",
+                        "teamId":  "aokc26t2",
+                        "no":  "9",
+                        "name":  "Xinyi HUANG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p18",
+                        "teamId":  "aokc26t2",
+                        "no":  "16",
+                        "name":  "Jasmine Angel LEUNG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p19",
+                        "teamId":  "aokc26t2",
+                        "no":  "36",
+                        "name":  "Tsz Yau Charlotte CHAN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p20",
+                        "teamId":  "aokc26t2",
+                        "no":  "62",
+                        "name":  "Ching Yi LO",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p21",
+                        "teamId":  "aokc26t2",
+                        "no":  "68",
+                        "name":  "Nga Kiu Anthea HUI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p22",
+                        "teamId":  "aokc26t2",
+                        "no":  "2",
+                        "name":  "Chun Fung CHAN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p23",
+                        "teamId":  "aokc26t2",
+                        "no":  "21",
+                        "name":  "Tsz Fung LUK",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p24",
+                        "teamId":  "aokc26t2",
+                        "no":  "24",
+                        "name":  "Pok Ho CHONG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p25",
+                        "teamId":  "aokc26t2",
+                        "no":  "26",
+                        "name":  "Cheuk Fung SIN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p26",
+                        "teamId":  "aokc26t2",
+                        "no":  "32",
+                        "name":  "Guo Yan XU",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p27",
+                        "teamId":  "aokc26t2",
+                        "no":  "35",
+                        "name":  "Po Yi YUEN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p28",
+                        "teamId":  "aokc26t2",
+                        "no":  "60",
+                        "name":  "Chun Hei CHUI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p29",
+                        "teamId":  "aokc26t3",
+                        "no":  "10",
+                        "name":  "Haruka HORIUCHI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p30",
+                        "teamId":  "aokc26t3",
+                        "no":  "14",
+                        "name":  "Sayuki IMANISHI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p31",
+                        "teamId":  "aokc26t3",
+                        "no":  "18",
+                        "name":  "Haruna SEZAKI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p32",
+                        "teamId":  "aokc26t3",
+                        "no":  "27",
+                        "name":  "Waka SUZUKI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p33",
+                        "teamId":  "aokc26t3",
+                        "no":  "29",
+                        "name":  "Yuki ANZAI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p34",
+                        "teamId":  "aokc26t3",
+                        "no":  "33",
+                        "name":  "Kana MARUHASHI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p35",
+                        "teamId":  "aokc26t3",
+                        "no":  "71",
+                        "name":  "Honoka MURATA",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p36",
+                        "teamId":  "aokc26t3",
+                        "no":  "7",
+                        "name":  "Kazumasa HATTORI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p37",
+                        "teamId":  "aokc26t3",
+                        "no":  "8",
+                        "name":  "Jun ADACHI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p38",
+                        "teamId":  "aokc26t3",
+                        "no":  "9",
+                        "name":  "Yuya MORIMOTO",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p39",
+                        "teamId":  "aokc26t3",
+                        "no":  "11",
+                        "name":  "Sora TOYODA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p40",
+                        "teamId":  "aokc26t3",
+                        "no":  "22",
+                        "name":  "Ujou ARAI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p41",
+                        "teamId":  "aokc26t3",
+                        "no":  "31",
+                        "name":  "Gai KAWAI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p42",
+                        "teamId":  "aokc26t3",
+                        "no":  "46",
+                        "name":  "Ryoshiro TOYODA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p43",
+                        "teamId":  "aokc26t4",
+                        "no":  "1",
+                        "name":  "Helina TA",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p44",
+                        "teamId":  "aokc26t4",
+                        "no":  "8",
+                        "name":  "Nicole BORRINK",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p45",
+                        "teamId":  "aokc26t4",
+                        "no":  "9",
+                        "name":  "Emma TODD",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p46",
+                        "teamId":  "aokc26t4",
+                        "no":  "10",
+                        "name":  "Rosie SMITH",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p47",
+                        "teamId":  "aokc26t4",
+                        "no":  "14",
+                        "name":  "Tayla HARDY",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p48",
+                        "teamId":  "aokc26t4",
+                        "no":  "15",
+                        "name":  "Zara SADLER",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p49",
+                        "teamId":  "aokc26t4",
+                        "no":  "18",
+                        "name":  "Kate RICH",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p50",
+                        "teamId":  "aokc26t4",
+                        "no":  "21",
+                        "name":  "Levi FERGUSON",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p51",
+                        "teamId":  "aokc26t4",
+                        "no":  "24",
+                        "name":  "Sam COLDICOTT",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p52",
+                        "teamId":  "aokc26t4",
+                        "no":  "26",
+                        "name":  "Youri BORRINK",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p53",
+                        "teamId":  "aokc26t4",
+                        "no":  "27",
+                        "name":  "Izzy SOPER",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p54",
+                        "teamId":  "aokc26t4",
+                        "no":  "28",
+                        "name":  "Per TONASCIA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p55",
+                        "teamId":  "aokc26t4",
+                        "no":  "29",
+                        "name":  "Tom DONALDSON",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p56",
+                        "teamId":  "aokc26t4",
+                        "no":  "31",
+                        "name":  "Tomas REVINGTON",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p57",
+                        "teamId":  "aokc26t5",
+                        "no":  "2",
+                        "name":  "Samantha ADAMS",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p58",
+                        "teamId":  "aokc26t5",
+                        "no":  "3",
+                        "name":  "Emily HUTCHESSON",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p59",
+                        "teamId":  "aokc26t5",
+                        "no":  "7",
+                        "name":  "Alyssa BOOTH",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p60",
+                        "teamId":  "aokc26t5",
+                        "no":  "15",
+                        "name":  "Matilda HILTON",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p61",
+                        "teamId":  "aokc26t5",
+                        "no":  "16",
+                        "name":  "Bethan PRASAD",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p62",
+                        "teamId":  "aokc26t5",
+                        "no":  "19",
+                        "name":  "Jessica PHILLIPS",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p63",
+                        "teamId":  "aokc26t5",
+                        "no":  "20",
+                        "name":  "Liberty BOOTH",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p64",
+                        "teamId":  "aokc26t5",
+                        "no":  "1",
+                        "name":  "Jazz ZULFIC",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p65",
+                        "teamId":  "aokc26t5",
+                        "no":  "9",
+                        "name":  "Edward SPURR",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p66",
+                        "teamId":  "aokc26t5",
+                        "no":  "10",
+                        "name":  "Joshua BERNEY",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p67",
+                        "teamId":  "aokc26t5",
+                        "no":  "11",
+                        "name":  "Christopher GRAVES",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p68",
+                        "teamId":  "aokc26t5",
+                        "no":  "12",
+                        "name":  "Joshua PRASAD",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p69",
+                        "teamId":  "aokc26t5",
+                        "no":  "13",
+                        "name":  "Adam ROBERTSON",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p70",
+                        "teamId":  "aokc26t5",
+                        "no":  "32",
+                        "name":  "Darian HUDDLESTON",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p71",
+                        "teamId":  "aokc26t6",
+                        "no":  "0",
+                        "name":  "Archa ANAND",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p72",
+                        "teamId":  "aokc26t6",
+                        "no":  "4",
+                        "name":  "Sandra MOOTHEDATH SURENDRAN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p73",
+                        "teamId":  "aokc26t6",
+                        "no":  "5",
+                        "name":  "Shruti PAWAR",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p74",
+                        "teamId":  "aokc26t6",
+                        "no":  "8",
+                        "name":  "Kumari TAMANNA",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p75",
+                        "teamId":  "aokc26t6",
+                        "no":  "12",
+                        "name":  "Anushka Sayaji CHADAGE",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p76",
+                        "teamId":  "aokc26t6",
+                        "no":  "22",
+                        "name":  "Anjali RAI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p77",
+                        "teamId":  "aokc26t6",
+                        "no":  "77",
+                        "name":  "Anshika",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p78",
+                        "teamId":  "aokc26t6",
+                        "no":  "1",
+                        "name":  "Sarang SHARMA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p79",
+                        "teamId":  "aokc26t6",
+                        "no":  "7",
+                        "name":  "Dev BALHARA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p80",
+                        "teamId":  "aokc26t6",
+                        "no":  "10",
+                        "name":  "Saini Rajat KUMAR",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p81",
+                        "teamId":  "aokc26t6",
+                        "no":  "11",
+                        "name":  "Nitesh",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p82",
+                        "teamId":  "aokc26t6",
+                        "no":  "13",
+                        "name":  "Gandhi Dishan KISHOR",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p83",
+                        "teamId":  "aokc26t6",
+                        "no":  "18",
+                        "name":  "Navneet BHATIA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p84",
+                        "teamId":  "aokc26t6",
+                        "no":  "21",
+                        "name":  "Lovepreet SINGH",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p85",
+                        "teamId":  "aokc26t7",
+                        "no":  "6",
+                        "name":  "Yuri JANG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p86",
+                        "teamId":  "aokc26t7",
+                        "no":  "7",
+                        "name":  "Hyebin OH",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p87",
+                        "teamId":  "aokc26t7",
+                        "no":  "8",
+                        "name":  "Minhee YOO",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p88",
+                        "teamId":  "aokc26t7",
+                        "no":  "12",
+                        "name":  "Jeongwon YOON",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p89",
+                        "teamId":  "aokc26t7",
+                        "no":  "18",
+                        "name":  "Hyunjin AN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p90",
+                        "teamId":  "aokc26t7",
+                        "no":  "34",
+                        "name":  "Jiyou KIM",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p91",
+                        "teamId":  "aokc26t7",
+                        "no":  "2",
+                        "name":  "Seungbeen LEE",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p92",
+                        "teamId":  "aokc26t7",
+                        "no":  "4",
+                        "name":  "Yongju KWON",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p93",
+                        "teamId":  "aokc26t7",
+                        "no":  "10",
+                        "name":  "Insoo KIM",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p94",
+                        "teamId":  "aokc26t7",
+                        "no":  "11",
+                        "name":  "Hyeonmin LEE",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p95",
+                        "teamId":  "aokc26t7",
+                        "no":  "32",
+                        "name":  "Onyu KIM",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p96",
+                        "teamId":  "aokc26t7",
+                        "no":  "96",
+                        "name":  "Yekeon KIM",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p97",
+                        "teamId":  "aokc26t8",
+                        "no":  "1",
+                        "name":  "Louise LEE",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p98",
+                        "teamId":  "aokc26t8",
+                        "no":  "6",
+                        "name":  "Qiao Wei YAP",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p99",
+                        "teamId":  "aokc26t8",
+                        "no":  "8",
+                        "name":  "Poh Yee Charmaine OOI",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p100",
+                        "teamId":  "aokc26t8",
+                        "no":  "9",
+                        "name":  "Ting Siew TEA",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p101",
+                        "teamId":  "aokc26t8",
+                        "no":  "10",
+                        "name":  "Wai Sim Tiffany LAU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p102",
+                        "teamId":  "aokc26t8",
+                        "no":  "11",
+                        "name":  "Shi Qi YAP",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p103",
+                        "teamId":  "aokc26t8",
+                        "no":  "77",
+                        "name":  "Ler Yee LOW",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p104",
+                        "teamId":  "aokc26t8",
+                        "no":  "2",
+                        "name":  "Eu Ginn WONG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p105",
+                        "teamId":  "aokc26t8",
+                        "no":  "3",
+                        "name":  "Zheng Keat CHONG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p106",
+                        "teamId":  "aokc26t8",
+                        "no":  "4",
+                        "name":  "Zhuo Lin YAP",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p107",
+                        "teamId":  "aokc26t8",
+                        "no":  "7",
+                        "name":  "Chun Hen Owin THAM",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p108",
+                        "teamId":  "aokc26t8",
+                        "no":  "12",
+                        "name":  "Boon Hoe TEO",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p109",
+                        "teamId":  "aokc26t8",
+                        "no":  "20",
+                        "name":  "Qi Xun CHIA",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p110",
+                        "teamId":  "aokc26t8",
+                        "no":  "23",
+                        "name":  "Li Xian Marvin TAN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p111",
+                        "teamId":  "aokc26t9",
+                        "no":  "1",
+                        "name":  "Jiayan YE",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p112",
+                        "teamId":  "aokc26t9",
+                        "no":  "3",
+                        "name":  "Yifan JIANG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p113",
+                        "teamId":  "aokc26t9",
+                        "no":  "4",
+                        "name":  "Xupu GONG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p114",
+                        "teamId":  "aokc26t9",
+                        "no":  "6",
+                        "name":  "Yuran FU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p115",
+                        "teamId":  "aokc26t9",
+                        "no":  "7",
+                        "name":  "Yi ZHANG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p116",
+                        "teamId":  "aokc26t9",
+                        "no":  "8",
+                        "name":  "Yuxuan HU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p117",
+                        "teamId":  "aokc26t9",
+                        "no":  "19",
+                        "name":  "Jingxuan ZHOU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p118",
+                        "teamId":  "aokc26t9",
+                        "no":  "10",
+                        "name":  "Jiaxu CHEN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p119",
+                        "teamId":  "aokc26t9",
+                        "no":  "11",
+                        "name":  "Dongjie ZHANG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p120",
+                        "teamId":  "aokc26t9",
+                        "no":  "12",
+                        "name":  "Yuguo FAN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p121",
+                        "teamId":  "aokc26t9",
+                        "no":  "14",
+                        "name":  "Cunhao JI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p122",
+                        "teamId":  "aokc26t9",
+                        "no":  "17",
+                        "name":  "Fei XIAO",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p123",
+                        "teamId":  "aokc26t9",
+                        "no":  "21",
+                        "name":  "Changran ZHANG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p124",
+                        "teamId":  "aokc26t9",
+                        "no":  "77",
+                        "name":  "Mingxuan LIU",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p125",
+                        "teamId":  "aokc26t10",
+                        "no":  "1",
+                        "name":  "Trirattanakorn KONGKARN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p126",
+                        "teamId":  "aokc26t10",
+                        "no":  "6",
+                        "name":  "Aomploy SANPUAN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p127",
+                        "teamId":  "aokc26t10",
+                        "no":  "9",
+                        "name":  "Patcharapha SOMNAME",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p128",
+                        "teamId":  "aokc26t10",
+                        "no":  "12",
+                        "name":  "Kittiya RUEANGYOO",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p129",
+                        "teamId":  "aokc26t10",
+                        "no":  "17",
+                        "name":  "Pitchapa MANOYUT",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p130",
+                        "teamId":  "aokc26t10",
+                        "no":  "27",
+                        "name":  "Naruemon SUKSONGKHRAM",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p131",
+                        "teamId":  "aokc26t10",
+                        "no":  "3",
+                        "name":  "Piyangkun TANTUIY",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p132",
+                        "teamId":  "aokc26t10",
+                        "no":  "5",
+                        "name":  "Tanuphat TUNJAROEN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p133",
+                        "teamId":  "aokc26t10",
+                        "no":  "8",
+                        "name":  "Poramin AUA-AREE",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p134",
+                        "teamId":  "aokc26t10",
+                        "no":  "10",
+                        "name":  "Thammanoon MAOSING",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p135",
+                        "teamId":  "aokc26t10",
+                        "no":  "16",
+                        "name":  "Pongpron RUENKORN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p136",
+                        "teamId":  "aokc26t10",
+                        "no":  "25",
+                        "name":  "Aerawat HUAWAEN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p137",
+                        "teamId":  "aokc26t10",
+                        "no":  "38",
+                        "name":  "Thanat VANGJEEN",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p138",
+                        "teamId":  "aokc26t11",
+                        "no":  "10",
+                        "name":  "Im Peng IEONG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p139",
+                        "teamId":  "aokc26t11",
+                        "no":  "18",
+                        "name":  "Ka Hei LENG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p140",
+                        "teamId":  "aokc26t11",
+                        "no":  "21",
+                        "name":  "Chi Cheng NG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p141",
+                        "teamId":  "aokc26t11",
+                        "no":  "22",
+                        "name":  "Wan Uet LIU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p142",
+                        "teamId":  "aokc26t11",
+                        "no":  "24",
+                        "name":  "Ho Cheng LENG",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p143",
+                        "teamId":  "aokc26t11",
+                        "no":  "30",
+                        "name":  "Weng Si CHAN",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p144",
+                        "teamId":  "aokc26t11",
+                        "no":  "88",
+                        "name":  "Wan Yi LIU",
+                        "gender":  "F",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p145",
+                        "teamId":  "aokc26t11",
+                        "no":  "2",
+                        "name":  "Iek Fong NG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p146",
+                        "teamId":  "aokc26t11",
+                        "no":  "5",
+                        "name":  "Ka U CHAO",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p147",
+                        "teamId":  "aokc26t11",
+                        "no":  "8",
+                        "name":  "Hou Kong LENG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p148",
+                        "teamId":  "aokc26t11",
+                        "no":  "13",
+                        "name":  "Wang Kin TAI",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p149",
+                        "teamId":  "aokc26t11",
+                        "no":  "19",
+                        "name":  "Meng Heng WONG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p150",
+                        "teamId":  "aokc26t11",
+                        "no":  "23",
+                        "name":  "Long Seng VONG",
+                        "gender":  "M",
+                        "pos":  ""
+                    },
+                    {
+                        "id":  "aokc26p151",
+                        "teamId":  "aokc26t11",
+                        "no":  "91",
+                        "name":  "Wan Fong CHAN",
+                        "gender":  "M",
+                        "pos":  ""
+                    }
+                ],
+    "games":  [
+                  {
+                      "id":  "aokc26g1",
+                      "no":  "1",
+                      "date":  "2026-12-05",
+                      "time":  "12:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t9",
+                      "teamB":  "aokc26t11",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "C組預賽"
+                  },
+                  {
+                      "id":  "aokc26g2",
+                      "no":  "2",
+                      "date":  "2026-12-05",
+                      "time":  "13:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t3",
+                      "teamB":  "aokc26t1",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "A組預賽"
+                  },
+                  {
+                      "id":  "aokc26g3",
+                      "no":  "3",
+                      "date":  "2026-12-05",
+                      "time":  "15:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t5",
+                      "teamB":  "aokc26t7",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "B組預賽"
+                  },
+                  {
+                      "id":  "aokc26g4",
+                      "no":  "4",
+                      "date":  "2026-12-05",
+                      "time":  "17:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t4",
+                      "teamB":  "aokc26t6",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "B組預賽"
+                  },
+                  {
+                      "id":  "aokc26g5",
+                      "no":  "5",
+                      "date":  "2026-12-05",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t10",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "C組預賽"
+                  },
+                  {
+                      "id":  "aokc26g6",
+                      "no":  "6",
+                      "date":  "2026-12-06",
+                      "time":  "12:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t10",
+                      "teamB":  "aokc26t11",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "C組預賽"
+                  },
+                  {
+                      "id":  "aokc26g7",
+                      "no":  "7",
+                      "date":  "2026-12-06",
+                      "time":  "14:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t9",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "C組預賽"
+                  },
+                  {
+                      "id":  "aokc26g8",
+                      "no":  "8",
+                      "date":  "2026-12-06",
+                      "time":  "16:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t1",
+                      "teamB":  "aokc26t2",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "A組預賽"
+                  },
+                  {
+                      "id":  "aokc26g9",
+                      "no":  "9",
+                      "date":  "2026-12-06",
+                      "time":  "17:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t6",
+                      "teamB":  "aokc26t7",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "B組預賽"
+                  },
+                  {
+                      "id":  "aokc26g10",
+                      "no":  "10",
+                      "date":  "2026-12-06",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t4",
+                      "teamB":  "aokc26t5",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "B組預賽"
+                  },
+                  {
+                      "id":  "aokc26g11",
+                      "no":  "11",
+                      "date":  "2026-12-07",
+                      "time":  "12:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t9",
+                      "teamB":  "aokc26t10",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "C組預賽"
+                  },
+                  {
+                      "id":  "aokc26g12",
+                      "no":  "12",
+                      "date":  "2026-12-07",
+                      "time":  "14:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t11",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "C組預賽"
+                  },
+                  {
+                      "id":  "aokc26g13",
+                      "no":  "13",
+                      "date":  "2026-12-07",
+                      "time":  "16:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t2",
+                      "teamB":  "aokc26t3",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "A組預賽"
+                  },
+                  {
+                      "id":  "aokc26g14",
+                      "no":  "14",
+                      "date":  "2026-12-07",
+                      "time":  "17:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t5",
+                      "teamB":  "aokc26t6",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "B組預賽"
+                  },
+                  {
+                      "id":  "aokc26g15",
+                      "no":  "15",
+                      "date":  "2026-12-07",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "aokc26t7",
+                      "teamB":  "aokc26t4",
+                      "labelA":  "",
+                      "labelB":  "",
+                      "note":  "B組預賽"
+                  },
+                  {
+                      "id":  "aokc26g16",
+                      "no":  "16",
+                      "date":  "2026-12-08",
+                      "time":  "12:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第3",
+                      "labelB":  "C組第4",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g17",
+                      "no":  "17",
+                      "date":  "2026-12-08",
+                      "time":  "14:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "B組第3",
+                      "labelB":  "B組第4",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g18",
+                      "no":  "18",
+                      "date":  "2026-12-08",
+                      "time":  "16:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第1",
+                      "labelB":  "B組第2",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g19",
+                      "no":  "19",
+                      "date":  "2026-12-08",
+                      "time":  "17:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "A組第2",
+                      "labelB":  "C組第2",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g20",
+                      "no":  "20",
+                      "date":  "2026-12-08",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "A組第1",
+                      "labelB":  "B組第1",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g21",
+                      "no":  "21",
+                      "date":  "2026-12-09",
+                      "time":  "12:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第3",
+                      "labelB":  "A組第3",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g22",
+                      "no":  "22",
+                      "date":  "2026-12-09",
+                      "time":  "14:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第4",
+                      "labelB":  "B組第3",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g23",
+                      "no":  "23",
+                      "date":  "2026-12-09",
+                      "time":  "16:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "A組第1",
+                      "labelB":  "C組第1",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g24",
+                      "no":  "24",
+                      "date":  "2026-12-09",
+                      "time":  "17:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "A組第2",
+                      "labelB":  "B組第1",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g25",
+                      "no":  "25",
+                      "date":  "2026-12-09",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第2",
+                      "labelB":  "B組第2",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g26",
+                      "no":  "26",
+                      "date":  "2026-12-10",
+                      "time":  "12:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第3",
+                      "labelB":  "B組第4",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g27",
+                      "no":  "27",
+                      "date":  "2026-12-10",
+                      "time":  "14:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第4",
+                      "labelB":  "A組第3",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g28",
+                      "no":  "28",
+                      "date":  "2026-12-10",
+                      "time":  "16:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "B組第1",
+                      "labelB":  "C組第1",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g29",
+                      "no":  "29",
+                      "date":  "2026-12-10",
+                      "time":  "17:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第2",
+                      "labelB":  "A組第1",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g30",
+                      "no":  "30",
+                      "date":  "2026-12-10",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "B組第2",
+                      "labelB":  "A組第2",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g31",
+                      "no":  "31",
+                      "date":  "2026-12-11",
+                      "time":  "12:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第3",
+                      "labelB":  "B組第3",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g32",
+                      "no":  "32",
+                      "date":  "2026-12-11",
+                      "time":  "14:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "A組第3",
+                      "labelB":  "B組第4",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g33",
+                      "no":  "33",
+                      "date":  "2026-12-11",
+                      "time":  "16:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第1",
+                      "labelB":  "A組第2",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g34",
+                      "no":  "34",
+                      "date":  "2026-12-11",
+                      "time":  "17:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "B組第1",
+                      "labelB":  "C組第2",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g35",
+                      "no":  "35",
+                      "date":  "2026-12-11",
+                      "time":  "19:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "B組第2",
+                      "labelB":  "A組第1",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g36",
+                      "no":  "36",
+                      "date":  "2026-12-12",
+                      "time":  "09:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "C組第4",
+                      "labelB":  "B組第4",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g37",
+                      "no":  "37",
+                      "date":  "2026-12-12",
+                      "time":  "11:15",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "B組第3",
+                      "labelB":  "A組第3",
+                      "note":  "第二階段"
+                  },
+                  {
+                      "id":  "aokc26g38",
+                      "no":  "38",
+                      "date":  "2026-12-12",
+                      "time":  "13:00",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "E組第5",
+                      "labelB":  "E組第6",
+                      "note":  "第5/6名"
+                  },
+                  {
+                      "id":  "aokc26g39",
+                      "no":  "39",
+                      "date":  "2026-12-12",
+                      "time":  "14:45",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "E組第3",
+                      "labelB":  "E組第4",
+                      "note":  "季軍賽"
+                  },
+                  {
+                      "id":  "aokc26g40",
+                      "no":  "40",
+                      "date":  "2026-12-12",
+                      "time":  "16:30",
+                      "group":  "AOKC 2026",
+                      "teamA":  "",
+                      "teamB":  "",
+                      "labelA":  "E組第1",
+                      "labelB":  "E組第2",
+                      "note":  "冠軍賽"
+                  }
+              ]
+}

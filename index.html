@@ -254,7 +254,7 @@ function render(){const cur=V.view==='rate'?'games':V.view;document.body.classNa
 
 /* ---------- 賽程 ---------- */
 function vGames(m){setTop('賽程與評分','',`<button class="btn pri" data-act="gameNew">＋ 新增比賽</button>`);
-  if(!S.teams.length){m.innerHTML=empty('還沒有隊伍名單','有名單檔的話，到「設定備份」→「從備份檔還原」匯入；或到「名單」自己新增隊伍與球員。','<div class="row" style="justify-content:center"><button class="btn pri" data-act="go" data-v="settings">匯入名單檔</button><button class="btn" data-act="go" data-v="roster">前往名單</button></div>');return}
+  if(!S.teams.length){m.innerHTML=empty('還沒有隊伍名單','有名單檔的話，到「設定備份」→「從備份檔還原」匯入；或到「名單」自己新增隊伍與球員。','<div class="row" style="justify-content:center"><button class="btn pri" data-act="go" data-v="settings">匯入名單檔</button><button class="btn" data-act="loadAokc">⚡ 載入 AOKC 2026</button><button class="btn" data-act="go" data-v="roster">前往名單</button></div>');return}
   if(!S.games.length){m.innerHTML=empty('還沒有比賽','按右上角「新增比賽」，選日期與對戰兩隊。');return}
   const by={};[...S.games].sort(gameSort).forEach(g=>(by[g.date]??=[]).push(g));
   const today=iso(new Date());
@@ -490,7 +490,7 @@ function vSettings(m){setTop('設定與備份');
   <div class="card"><h3>匯出（可用 Excel 開啟）</h3><p class="muted small">目前共 ${S.teams.length} 隊、${S.players.length} 位球員、${S.games.length} 場比賽、${nr} 筆評分。</p>
    <div class="row"><button class="btn pri" data-act="exportSum">球員總表（平均）</button><button class="btn" data-act="exportDetail">每場評分明細</button></div></div>
   <div class="card"><h3>加入名單（保留評分）</h3><p class="muted small">選名單檔，只會<b>新增還沒有的隊伍、球員和賽程</b>，原本的評分、數據、賽程都不會動。已經有的隊伍和比賽不會重複。</p>
-   <div class="row"><button class="btn pri" data-act="merge">📥 加入名單檔</button><input type="file" id="mf" accept=".json,application/json" hidden></div></div>
+   <div class="row"><button class="btn pri" data-act="merge">📥 加入名單檔</button><button class="btn" data-act="loadAokc">⚡ 載入 AOKC 2026 名單與賽程</button><input type="file" id="mf" accept=".json,application/json" hidden></div></div>
   <div class="card"><h3>備份／還原</h3><p class="muted small">資料只存在這台 iPad 裡。建議每天比賽結束後按「下載備份檔」，存到「檔案」App 或 iCloud。換機或誤刪時用「還原」。</p>
    <div class="row"><button class="btn pri" data-act="backup">下載備份檔</button><button class="btn" data-act="restore">從備份檔還原</button><input type="file" id="rf" accept=".json,application/json" hidden></div></div>
   <div class="card"><h3>組別</h3>${S.groups.map((g,i)=>`<div class="prow"><span>${esc(g)}</span><span class="muted small">${S.teams.filter(t=>t.group===g).length} 隊</span><span class="sp"></span><button class="icon" data-act="grpRen" data-v="${i}">改名</button><button class="icon" data-act="grpDel" data-v="${i}">刪除</button></div>`).join('')}
@@ -624,6 +624,8 @@ const A={
  backup:()=>download(`球員評比備份-${stamp()}.json`,JSON.stringify(S),'application/json'),
  restore:()=>$('#rf').click(),
  merge:()=>$('#mf').click(),
+ loadAokc:async()=>{try{const d=await fetch('./aokc2026.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+   const [nt,np,ng]=mergeRoster(d);V.group='AOKC 2026';V.view='roster';render();alert(nt||np||ng?`已加入 ${nt} 隊、${np} 位球員、${ng} 場比賽。\n原本的評分與數據都保留。\n名單在「名單」頁的「AOKC 2026」分頁。`:'AOKC 2026 名單和賽程之前已經載入過了。')}catch(e){alert('載入失敗，請確認網路連線後再試一次。')}},
  grpAdd:()=>{const n=(prompt('新組別名稱')||'').trim();if(!n)return;if(S.groups.includes(n))return alert('已有這個組別');S.groups.push(n);save();render()},
  grpRen:el=>{const i=+el.dataset.v,o=S.groups[i];const n=(prompt('組別新名稱',o)||'').trim();if(!n||n===o)return;S.groups[i]=n;S.teams.forEach(t=>{if(t.group===o)t.group=n});S.games.forEach(g=>{if(g.group===o)g.group=n});save();render()},
  grpDel:el=>{const i=+el.dataset.v,o=S.groups[i];if(S.teams.some(t=>t.group===o))return alert('這個組別還有隊伍，請先刪除或移動隊伍');S.groups.splice(i,1);save();render()},
