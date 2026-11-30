@@ -220,7 +220,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('
 save();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
-let V={bt:'move',bc:1,view:'games',game:null,side:0,mode:'rate',pf:'court',pg:'',fix:false,undo:[],ovMode:'rate',group:'',ovGroup:'',ovTeam:'',ovGender:'',sort:'avg',flagOnly:false,open:{}};
+let V={bt:'move',bc:1,view:'games',game:null,side:0,mode:'rate',pf:'court',pg:'',fix:false,undo:[],ovMode:'rate',group:'',ovGroup:'',ovTeam:'',ovGender:'',sort:'avg',flagOnly:false,open:{},bhalf:(()=>{try{return localStorage.getItem(KEY+':bhalf')||''}catch(e){return ''}})()};
 
 const team=id=>S.teams.find(t=>t.id===id);
 const player=id=>S.players.find(p=>p.id===id);
@@ -436,7 +436,8 @@ function courtSvg(B){
     <line x1="${sp}" y1="96" x2="${sp}" y2="104" stroke="${W}" stroke-width="2.2" stroke-linecap="round"/>
     <circle cx="${px}" cy="100" r="3.4" fill="none" stroke="#ffd43b" stroke-width="1.6"/><circle cx="${px}" cy="100" r="1.3" fill="#2b2b2b"/>`};
   const dim=(x1,y1,x2,y2,t,tx,ty,rot)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d8efe0" stroke-width=".7" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="${tx}" y="${ty}" font-size="6.5" fill="#d8efe0" text-anchor="middle"${rot?` transform="rotate(-90 ${tx} ${ty})"`:''}>${t}</text>`;
-  return `<svg id="court" viewBox="-16 -18 432 236" xmlns="http://www.w3.org/2000/svg"><defs>${BCOL.map((c,i)=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}
+  const vb={L:'-6 -16 212 236',R:'194 -16 224 236'}[V.bhalf]||'-16 -18 432 236';
+  return `<svg id="court" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs>${BCOL.map((c,i)=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}
   <marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#d8efe0"/></marker>
   <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43a06a"/><stop offset="1" stop-color="#338257"/></linearGradient>
   <pattern id="st" width="50" height="200" patternUnits="userSpaceOnUse"><rect width="25" height="200" fill="#fff" opacity=".035"/></pattern></defs>
@@ -445,11 +446,13 @@ function courtSvg(B){
   <rect x="0" y="0" width="400" height="200" fill="none" stroke="#fff" stroke-width="2"/>
   <line x1="200" y1="0" x2="200" y2="200" stroke="#fff" stroke-width="2"/>
   ${zone(66.7,1)}${zone(333.3,-1)}
-  ${dim(0,-8,66.7,-8,'6.67 m',33,-10.5)}${dim(66.7,-8,91.7,-8,'2.5 m',79,-10.5)}${dim(0,210,400,210,'40 m',200,216)}${dim(408,0,408,200,'20 m',413,100,1)}
+  ${V.bhalf==='R'?dim(308.3,-8,333.3,-8,'2.5 m',321,-10.5)+dim(333.3,-8,400,-8,'6.67 m',367,-10.5):dim(0,-8,66.7,-8,'6.67 m',33,-10.5)+dim(66.7,-8,91.7,-8,'2.5 m',79,-10.5)}
+  ${V.bhalf==='L'?dim(0,210,200,210,'20 m',100,216):V.bhalf==='R'?dim(200,210,400,210,'20 m',300,216):dim(0,210,400,210,'40 m',200,216)}${dim(408,0,408,200,'20 m',413,100,1)}
   <g id="lines">${B.lines.map(l=>`<path ${lineAttr(l)}/>`).join('')}</g><g id="toks">${B.toks.map(tokSvg).join('')}</g></svg>`}
 function vBoard(m){const B=S.board=normBoard(S.board);
   setTop(B.name?'戰術板・'+esc(B.name):'戰術板','',`<button class="btn" data-act="bOpen">📂 開啟</button><button class="btn pri" data-act="bSave">💾 儲存</button>`);
   m.innerHTML=`<div class="btool"><div class="seg mini">${BTOOLS.map(([v,t])=>`<button class="${V.bt===v?'on':''}" data-act="bTool" data-v="${v}">${t}</button>`).join('')}</div>
+  <div class="seg mini">${[['','全場'],['L','◧ 左半場'],['R','◨ 右半場']].map(([v,t])=>`<button class="${(V.bhalf||'')===v?'on':''}" data-act="bHalf" data-v="${v}">${t}</button>`).join('')}</div>
   <button class="btn" data-act="bMax">${V.bmax?'↙ 縮小':'⛶ 放大'}</button><div class="bcols">${BCOL.map((c,i)=>`<button class="bc ${V.bc===i?'on':''}" style="background:${c}" data-act="bCol" data-v="${i}" aria-label="線條顏色${i+1}"></button>`).join('')}</div></div>
   <div class="bpal"><span class="muted small">放置：</span>${BPAL.map(([v,t])=>{const ball=v==='ball';return `<button class="bp ${V.bt==='place'&&V.bp===v?'on':''}" data-act="bPlace" data-v="${v}"><i style="${ball?'background:#ffd43b;border-color:#333':`background:${TCOL[+v[0]]};border-color:${TCOL[+v[0]]};border-radius:${v[1]==='F'?'50%':'3px'}`}"></i>${t}</button>`}).join('')}<span class="sp"></span><button class="btn" data-act="bUndo">↶ 復原線條</button><button class="btn" data-act="bClear">清除線條</button><button class="btn" data-act="bClearTok">清除球員</button><button class="btn" data-act="bPreset">👥 放入 8 對 8 站位</button><button class="btn" data-act="bNew">＋ 新戰術</button></div>
   <div class="court-wrap">${courtSvg(B)}</div>
@@ -540,6 +543,7 @@ const A={
  bUndo:()=>{if(!S.board.lines.length)return toast('沒有線條');S.board.lines.pop();save();render()},
  bClear:()=>{if(!S.board.lines.length)return;if(!confirm('清除所有線條？'))return;S.board.lines=[];save();render()},
  bMax:()=>{V.bmax=!V.bmax;render();scrollTo(0,0)},
+ bHalf:el=>{V.bhalf=el.dataset.v;try{localStorage.setItem(KEY+':bhalf',V.bhalf)}catch(e){}render()},
  bPlace:el=>{V.bt='place';V.bp=el.dataset.v;render()},
  bClearTok:()=>{if(!S.board.toks.length)return;if(!confirm('移除場上所有球員和球？'))return;S.board.toks=[];save();render()},
  bPreset:()=>{if(S.board.toks.length&&!confirm('放入 8 對 8 站位？（會取代目前場上的球員）'))return;S.board.toks=presetToks();V.bt='move';save();render()},
