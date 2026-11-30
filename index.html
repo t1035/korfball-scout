@@ -74,6 +74,9 @@ body.quick .seg.mini button.on{background:var(--pri)}
 .qg .sb{min-height:52px;border-radius:8px;padding:1px;gap:0}.qg .sb b{font-size:18px}.qg .sb small{font-size:10.5px;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden}.qg .sb small:first-child{font-weight:700;color:inherit}.qg .sb.ms{background:var(--seg)}.qg .sb.ct{border-color:var(--pri)}.qg .sb.ct b{color:var(--pri)}.qg .sb.bad,.qg .sb.bad b{border-color:var(--danger);color:var(--danger)}
 .qr.qh{padding-top:4px;padding-bottom:4px;background:none}.qh .qg{grid-template-rows:auto}.qh .qg span{text-align:center;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden}
 .qlog{margin-top:10px}
+.qvoice{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:14px;line-height:1.5}
+.qvoice.on{border:2px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--card))}.qvoice b{color:var(--hi-ink)}.qvoice .bad{color:var(--danger);font-weight:700}
+.vdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--danger);margin-right:6px;animation:vp 1s infinite}@keyframes vp{50%{opacity:.25}}
 .qsh{flex-wrap:wrap}.qsh .seg.mini{font-weight:400}.qhint{padding:8px 12px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .qtog{margin-top:4px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;font-size:12px;padding:3px 2px;cursor:pointer;color:var(--ink)}.qtog.on{background:var(--hi);border-color:var(--hi-ink);color:var(--hi-ink);font-weight:700}
 .qr.off .qg{opacity:.45}
@@ -318,10 +321,39 @@ function vRate(m){const g=S.games.find(x=>x.id===V.game);if(!g){V.view='games';r
   m.innerHTML=seg+hint+(all.length?(ps.length?`<div class="pgrid ${st?'statg':''}">${ps.map(p=>pCard(g,p)).join('')}</div>`:empty('沒有符合的球員','換一個篩選條件，或按「✎ 場上球員」重新勾選。')):empty('這隊還沒有球員','按右上「臨時球員」新增，或到名單頁貼上報名表。'))+sw;
   $('#teamSeg').style.top=$('#top').offsetHeight+'px'}
 function modeBar(){const md=V.mode;
-  return `<div class="modes"><div class="seg mini">${[['quick','⚡ 快速記錄'],['stat','📊 數據表'],['rate','⭐ 評分／評語']].map(([v,t])=>`<button class="${md===v?'on':''}" data-act="mode" data-v="${v}">${t}</button>`).join('')}</div>${md==='quick'?`<button class="btn ${V.qOnly?'pri':''}" data-act="qOnly">⭐ 只看關注</button>`:''}${md!=='rate'?`<button class="btn" data-act="undo">↶ 復原</button>`:''}${md==='stat'?`<button class="btn ${V.fix?'danger':''}" data-act="fix">${V.fix?'修正中：點一下 −1':'－ 修正'}</button>`:''}</div>`}
+  return `<div class="modes"><div class="seg mini">${[['quick','⚡ 快速記錄'],['stat','📊 數據表'],['rate','⭐ 評分／評語']].map(([v,t])=>`<button class="${md===v?'on':''}" data-act="mode" data-v="${v}">${t}</button>`).join('')}</div>${md==='quick'?`<button class="btn ${V.mic?'danger':'pri'}" data-act="mic">${V.mic?'⏹ 停止語音':'🎤 語音登記'}</button><button class="btn ${V.qOnly?'pri':''}" data-act="qOnly">⭐ 只看關注</button>`:''}${md!=='rate'?`<button class="btn" data-act="undo">↶ 復原</button>`:''}${md==='stat'?`<button class="btn ${V.fix?'danger':''}" data-act="fix">${V.fix?'修正中：點一下 −1':'－ 修正'}</button>`:''}</div>`}
 const QACTS=[...SHOTS.map(s=>[s.k+'M',s.s+'<br>進','mk']),...SHOTS.map(s=>[s.k+'X',s.s+'<br>沒進','ms']),...COUNTS.map(s=>[s.k,s.n,s.bad?'ct bad':'ct'])];
 const qaBtn=([k,t,c])=>`<button class="qa ${c} ${V.qa===k?'on':''}" data-act="qa" data-v="${k}">${t}</button>`;
 const qpBtn=(p,side,strip)=>`<button class="qp g${p.gender||''} ${strip?'qs'+side:''} ${V.qp===p.id?'on':''}" data-act="qp" data-id="${p.id}"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></button>`;
+/* ---------- 語音登記 ---------- */
+const VACT=[[/(沒進|沒中|不進|未進|沒有進)/,'miss'],[/中距離?|中投/,'midA'],[/遠(距離?|投)/,'lngA'],[/上籃/,'layA'],[/罰球/,'ftA'],[/自由球/,'fpA'],
+  [/(進攻|前場)(籃)?板/,'orb'],[/(防守|後場)(籃)?板/,'drb'],[/抄(截|球)/,'stl'],[/助攻/,'ast'],[/失誤/,'tov'],[/犯規/,'foul'],[/失分|被進/,'ga']];
+function cnNum(s){if(/^\d+$/.test(s))return +s;const d={零:0,〇:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+  if(s.includes('十')){const [a,b]=s.split('十');return (a?d[a]:1)*10+(b?d[b]:0)}return s.split('').reduce((n,c)=>n*10+(d[c]??0),0)}
+function parseVoice(txt,g){const out=[],T=txt.replace(/[，。、,.!！？?]/g,' ');
+  const hint=s=>{const ta=team(g.teamA),tb=team(g.teamB);if(/藍/.test(s)||ta&&s.includes(ta.name))return 0;if(/橘/.test(s)||tb&&s.includes(tb.name))return 1;return null};
+  const re=/(\d{1,2}|[零〇一二兩三四五六七八九十]{1,3})\s*號?/g;const ms=[...T.matchAll(re)];
+  if(!ms.length)return [{err:'沒聽到背號'}];
+  ms.forEach((m,i)=>{const seg=T.slice(m.index+m[0].length,i+1<ms.length?ms[i+1].index:T.length);const no=String(cnNum(m[1]));
+    const h=hint(T.slice(i?ms[i-1].index:0,m.index)+seg)??hint(T);
+    const cands=[g.teamA,g.teamB].map((tid,s)=>tid&&S.players.find(p=>p.teamId===tid&&String(p.no)===no)?{s,p:S.players.find(p=>p.teamId===tid&&String(p.no)===no)}:null).filter(Boolean);
+    const c=h!=null?cands.find(x=>x.s===h):cands.length===1?cands[0]:cands.find(x=>x.s===V.side);
+    let t=seg,ks=[],miss=false;VACT.forEach(([r,k])=>{if(r.test(t)){t=t.replace(r,' ');if(k==='miss')miss=true;else ks.push(k)}});
+    if(!miss&&/得分|進球|進了|命中|進/.test(t))ks.push('pts');
+    if(!c)out.push({err:`找不到 ${no} 號`});else if(!ks.length)out.push({err:`${no} 號：沒聽到項目`});else out.push({p:c.p,ks})});
+  return out}
+function voiceCmd(txt){const g=S.games.find(x=>x.id===V.game);if(!g||V.view!=='rate'||V.mode!=='quick')return;
+  const res=parseVoice(txt,g),ok=[],bad=[];
+  res.forEach(r=>{if(r.err)return bad.push(r.err);r.ks.forEach(k=>addStat(g.id,r.p.id,k));ok.push(`#${r.p.no} ${r.p.name} ${r.ks.map(statLabel).join('＋')}`)});
+  V.vlast={txt,ok,bad};render();if(ok.length)toast('✓ '+ok.join('；'))}
+function micStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert('這個瀏覽器不支援語音輸入。\n請用 iPad／iPhone 的 Safari，或電腦／Android 的 Chrome 開啟網站。');
+  const r=new SR();r.lang='zh-TW';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)voiceCmd(e.results[i][0].transcript.trim())};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){V.mic=false;render();alert('無法使用麥克風，請在瀏覽器設定中允許這個網站使用麥克風。')}};
+  r.onend=()=>{if(V.mic&&V.view==='rate'&&V.mode==='quick'){try{r.start()}catch(e){}}else{V.mic=false;if(V.view==='rate')render()}};
+  V._rec=r;V.mic=true;V.vlast=null;try{r.start()}catch(e){}render()}
+function micStop(){V.mic=false;try{V._rec&&V._rec.stop()}catch(e){}render()}
 const teamScore=(g,tid)=>tid?S.players.filter(p=>p.teamId===tid).reduce((a,p)=>a+sumStat((rec(g.id,p.id)||{}).st).made,0):0;
 function vQuick(m,g){
   const sc=[teamScore(g,g.teamA),teamScore(g,g.teamB)],real=g.real||{},has=i=>real[i]!==undefined&&real[i]!=='';
@@ -341,7 +373,8 @@ function vQuick(m,g){
   const log=L.map((e,i)=>[e,i]).slice(-8).reverse().map(([[pid,k],i])=>{const p=player(pid);const side=p&&p.teamId===g.teamB?1:0;
     return `<div><span class="ldot t${side}"></span><b>#${esc(p?.no||'?')} ${esc(p?.name||'?')}</b><span class="${k==='pts'||k.endsWith('M')&&SHOTS.some(s=>s.k+'M'===k)?'lmk':''}">${statLabel(k)}</span><span class="sp"></span><button class="icon" data-act="qdel" data-v="${i}">✕ 刪除</button></div>`}).join('');
   const tseg=`<div class="seg teams" style="margin-top:8px">${[0,1].map(i=>`<button class="t${i} ${!V.qBoth&&i===V.side?'on':''}" data-act="qSide" data-v="${i}"><span class="dot"></span>${sideName(g,i)}</button>`).join('')}<button class="${V.qBoth?'on':''}" data-act="qSide" data-v="both">兩隊都顯示</button></div>`;
-  m.innerHTML=`<div class="stk" id="teamSeg">${modeBar()}${board}${tseg}</div>${V.qBoth?sec(0)+sec(1):sec(V.side)}
+  const vl=V.vlast,vbar=V.mic||vl?`<div class="qvoice ${V.mic?'on':''}">${V.mic?'<span class="vdot"></span>聆聽中…　':''}${vl?`聽到「${esc(vl.txt)}」${vl.ok.length?` → <b>${vl.ok.map(esc).join('、')}</b>`:''}${vl.bad.length?` <span class="bad">${vl.bad.map(esc).join('、')}</span>`:''}`:'說「背號＋項目」，例如：<b>7號 中距離 進</b>、<b>11號 抄截</b>、<b>5號 罰球 沒進</b>'}</div>`:'';
+  m.innerHTML=`<div class="stk" id="teamSeg">${modeBar()}${board}${vbar}${tseg}</div>${V.qBoth?sec(0)+sec(1):sec(V.side)}
   <div class="qlog"><div class="qlh">最近紀錄（共 ${L.length} 筆）・點錯可以按 ✕ 刪除或上方「↶ 復原」</div>${log||'<div class="muted">還沒有紀錄</div>'}</div>`;
   m.querySelectorAll('[data-real]').forEach(x=>x.onchange=()=>{(g.real??={})[x.dataset.real]=x.value===''?'':Math.max(0,parseInt(x.value,10)||0);save();render()});
   $('#teamSeg').style.top=$('#top').offsetHeight+'px'}
@@ -609,6 +642,7 @@ const A={
  qAll:el=>{const g=S.games.find(x=>x.id===V.game);const want=el.dataset.v==='1';
    if(!want&&!(V.qBoth?[g.teamA,g.teamB]:[V.side?g.teamB:g.teamA]).some(t=>t&&lineup(g.id,t).length))return toast('請先勾選上場球員');V.qAll=want;render()},
  qSide:el=>{const v=el.dataset.v;if(v==='both')V.qBoth=true;else{V.qBoth=false;V.side=+v}render();scrollTo(0,0)},
+ mic:()=>V.mic?micStop():micStart(),
  qs:el=>{const pid=el.dataset.p,k=el.dataset.k;addStat(V.game,pid,k);const p=player(pid);render();toast(`✓ #${p.no} ${p.name}　${statLabel(k)}`)},
  qlu:el=>{V.side=+el.dataset.v;lineupForm()},
  qdel:el=>{const x=removeLog(V.game,+el.dataset.v);render();if(x)toast(`已刪除：${player(x[0])?.name||''} ${statLabel(x[1])}`)},
