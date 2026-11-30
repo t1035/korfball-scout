@@ -56,6 +56,22 @@ body.quick .seg.mini button.on{background:var(--pri)}
 .qa{min-height:74px;border-radius:14px;font-size:18px;font-weight:700;line-height:1.25;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .qa.mk{background:var(--hi);border-color:var(--hi-ink);color:var(--hi-ink)}.qa.ms{background:var(--seg);color:var(--mut)}.qa.ct{border-color:var(--pri);color:var(--pri)}.qa.bad,.sb.bad{border-color:var(--danger);color:var(--danger)}.sb.bad b{color:var(--danger)}.qacts.q5{grid-template-columns:repeat(6,1fr);margin-top:-2px}
 .qa.on{box-shadow:0 0 0 4px var(--star)}
+.qsb{display:flex;align-items:center;gap:8px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.qsbt{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.qsbt.t1{flex-direction:row-reverse;text-align:right}
+.qsbt .nm{font-weight:700;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qsbt.t0 .nm,.qsbt.t0>b{color:var(--ta)}.qsbt.t1 .nm,.qsbt.t1>b{color:var(--tb)}
+.qsbt>b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.qsbc{font-size:32px;font-weight:700;color:var(--mut)}
+.qsbt label{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:4px}.qsbt input{width:52px;padding:4px 6px;font-size:16px;text-align:center}
+.qsbt .ok{color:var(--hi-ink);font-weight:700;font-size:13px}.qsbt .bad{color:#fff;background:var(--danger);border-radius:6px;padding:2px 6px;font-weight:700;font-size:13px}
+.qsec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}.qsec.t0{border-left:8px solid var(--ta)}.qsec.t1{border-left:8px solid var(--tb)}
+.qsh{display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:700;font-size:17px;background:var(--seg)}.qsec.t0 .qsh{color:var(--ta)}.qsec.t1 .qsh{color:var(--tb)}
+.qsh .dot{width:10px;height:10px;border-radius:50%;background:currentColor}.qsh small{font-weight:400;font-size:13px}
+.qr{display:flex;gap:6px;padding:6px 8px;border-top:1px solid var(--line);align-items:stretch}
+.qr .qn{width:92px;flex:none;display:flex;flex-direction:column;justify-content:center;min-width:0}.qr .qn b{font-size:24px;line-height:1}.qr .qn span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr .qn small{font-size:12px;color:var(--mut)}
+.qr.gF .qn b{color:var(--f)}.qr.gM .qn b{color:var(--m)}.qr.gF{background:color-mix(in srgb,var(--f-bg) 45%,transparent)}.qr.gM{background:color-mix(in srgb,var(--m-bg) 45%,transparent)}
+.qg{flex:1;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto;gap:4px;min-width:0}
+.qg .sb{min-height:40px;border-radius:8px;padding:1px}.qg .sb b{font-size:18px}.qg .sb small{font-size:10px}.qg .sb.ms{background:var(--seg)}.qg .sb.ct{border-color:var(--pri)}.qg .sb.ct b{color:var(--pri)}.qg .sb.bad,.qg .sb.bad b{border-color:var(--danger);color:var(--danger)}
+.qr.qh{padding-top:4px;padding-bottom:4px;background:none}.qh .qg{grid-template-rows:auto}.qh .qg span{text-align:center;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden}
+.qlog{margin-top:10px}
 .qlog{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .qlog>div{display:flex;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);align-items:center;font-size:15px}.qlog>div:last-child{border-bottom:0}
 .qlog .qlh{font-size:13px;color:var(--mut);background:var(--seg)}
@@ -301,22 +317,28 @@ function modeBar(){const md=V.mode;
 const QACTS=[...SHOTS.map(s=>[s.k+'M',s.s+'<br>進','mk']),...SHOTS.map(s=>[s.k+'X',s.s+'<br>沒進','ms']),...COUNTS.map(s=>[s.k,s.n,s.bad?'ct bad':'ct'])];
 const qaBtn=([k,t,c])=>`<button class="qa ${c} ${V.qa===k?'on':''}" data-act="qa" data-v="${k}">${t}</button>`;
 const qpBtn=(p,side,strip)=>`<button class="qp g${p.gender||''} ${strip?'qs'+side:''} ${V.qp===p.id?'on':''}" data-act="qp" data-id="${p.id}"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></button>`;
+const teamScore=(g,tid)=>tid?S.players.filter(p=>p.teamId===tid).reduce((a,p)=>a+sumStat((rec(g.id,p.id)||{}).st).made,0):0;
 function vQuick(m,g){
-  const row=i=>{const tid=i?g.teamB:g.teamA;
-    if(!tid)return `<div class="qrow t${i}"><div class="qteam">${sideName(g,i)}</div><button class="btn pri" data-act="gameEdit" data-id="${g.id}">👉 選擇隊伍</button></div>`;
-    const lu=lineup(g.id,tid).map(player).filter(p=>p&&p.teamId===tid).sort((a,b)=>(a.gender||'').localeCompare(b.gender||'')||numKey(a.no)-numKey(b.no));
-    return `<div class="qrow t${i}"><button class="qteam" data-act="qlu" data-v="${i}"><span><span class="dot"></span>${sideName(g,i)}</span><small>✎ 換人</small></button><div class="qps">${lu.length?lu.map(p=>qpBtn(p,i)).join(''):`<button class="btn pri" data-act="qlu" data-v="${i}">先勾選場上球員</button>`}</div></div>`};
-  const wps=S.watch.map(player).filter(p=>p&&(p.teamId===g.teamA||p.teamId===g.teamB)).sort((a,b)=>(a.teamId===g.teamB)-(b.teamId===g.teamB)||(a.gender||'').localeCompare(b.gender||'')||numKey(a.no)-numKey(b.no));
-  const wrow=`<div class="qrow tw"><button class="qteam" data-act="watch"><span>⭐ 關注</span><small>✎ 挑選</small></button><div class="qps">${wps.length?wps.map(p=>qpBtn(p,p.teamId===g.teamB?1:0,1)).join(''):`<button class="btn" data-act="watch">＋ 挑選要關注的球員（可跨隊）</button>`}</div></div>`;
-  const sp=V.qp&&player(V.qp),sa=V.qa&&QACTS.find(a=>a[0]===V.qa);
-  const status=sp?`已選 <b>#${esc(sp.no)} ${esc(sp.name)}</b> → 再點下方動作`:sa?`已選動作 <b>${sa[1].replace('<br>',' ')}</b> → 再點球員`:'點<b>球員背號</b>，再點<b>動作</b>（反過來也可以）';
+  const sc=[teamScore(g,g.teamA),teamScore(g,g.teamB)],real=g.real||{},has=i=>real[i]!==undefined&&real[i]!=='';
+  const diff=[0,1].map(i=>has(i)?(+real[i])-sc[i]:0),chk=has(0)||has(1);
+  const board=`<div class="qsb">${[0,1].map(i=>`<div class="qsbt t${i}"><span class="nm">${sideName(g,i)}</span><b>${sc[i]}</b><label>現場<input type="number" inputmode="numeric" min="0" data-real="${i}" value="${has(i)?esc(String(real[i])):''}" placeholder="–"></label>${has(i)?(diff[i]===0?'<span class="ok">✓ 相符</span>':`<span class="bad">${diff[i]>0?'少記 '+diff[i]:'多記 '+(-diff[i])} 球</span>`):''}</div>`).join('<span class="qsbc">:</span>')}</div>`;
+  const ps=tid=>{const lu=lineup(g.id,tid).map(player).filter(p=>p&&p.teamId===tid);let list=lu.length?lu:playersOf(tid);
+    if(V.qOnly)list=list.filter(p=>S.watch.includes(p.id));return list.sort((a,b)=>(a.gender||'').localeCompare(b.gender||'')||numKey(a.no)-numKey(b.no))};
+  const head=`<div class="qr qh"><div class="qn"></div><div class="qg">${STATS.map(s=>`<span>${s.s}</span>`).join('')}</div></div>`;
+  const prow=(p,i)=>{const o=(rec(g.id,p.id)||{}).st||{},t=sumStat(o);
+    return `<div class="qr g${p.gender||''}"><div class="qn"><b>${esc(p.no)}</b><span>${esc(p.name)}</span><small>進 ${t.made}／${t.att}</small></div><div class="qg">${STATS.map((s,c)=>s.shot?
+      `<button class="sb mk" style="grid-column:${c+1};grid-row:1" data-act="qs" data-p="${p.id}" data-k="${s.k}M"><small>進</small><b>${sv(o,s.k+'M')}</b></button><button class="sb ms" style="grid-column:${c+1};grid-row:2" data-act="qs" data-p="${p.id}" data-k="${s.k}X"><small>沒進</small><b>${sv(o,s.k+'X')}</b></button>`
+      :`<button class="sb ${s.bad?'ct bad':'ct'}" style="grid-column:${c+1};grid-row:1 / 3" data-act="qs" data-p="${p.id}" data-k="${s.k}"><small>+1</small><b>${sv(o,s.k)}</b></button>`).join('')}</div></div>`};
+  const sec=i=>{const tid=i?g.teamB:g.teamA;
+    if(!tid)return `<div class="qsec t${i}"><div class="qsh"><span class="dot"></span>${sideName(g,i)}<span class="sp"></span><button class="btn pri" data-act="gameEdit" data-id="${g.id}">👉 選擇隊伍</button></div></div>`;
+    const list=ps(tid),lu=lineup(g.id,tid).length;
+    return `<div class="qsec t${i}"><div class="qsh"><span class="dot"></span>${sideName(g,i)}<small class="muted">${lu?'場上 '+list.length+' 人':'全隊（還沒勾場上球員）'}</small><span class="sp"></span><button class="btn" data-act="qlu" data-v="${i}">✎ 場上球員</button></div>${list.length?head+list.map(p=>prow(p,i)).join(''):'<div class="muted" style="padding:10px">沒有球員</div>'}</div>`};
   const L=S.log[g.id]||[];
   const log=L.map((e,i)=>[e,i]).slice(-8).reverse().map(([[pid,k],i])=>{const p=player(pid);const side=p&&p.teamId===g.teamB?1:0;
     return `<div><span class="ldot t${side}"></span><b>#${esc(p?.no||'?')} ${esc(p?.name||'?')}</b><span class="${k.endsWith('M')&&SHOTS.some(s=>s.k+'M'===k)?'lmk':''}">${statLabel(k)}</span><span class="sp"></span><button class="icon" data-act="qdel" data-v="${i}">✕ 刪除</button></div>`}).join('');
-  m.innerHTML=`<div class="stk" id="teamSeg">${modeBar()}</div>${wrow}${V.qOnly&&wps.length?'':row(0)+row(1)}
-  <div class="qstat ${sp||sa?'sel':''}">${status}${sp||sa?' <button class="icon" data-act="qclr">取消</button>':''}</div>
-  <div class="qacts">${QACTS.slice(0,8).map(qaBtn).join('')}</div><div class="qacts q5">${QACTS.slice(8).map(qaBtn).join('')}</div>
-  <div class="qlog"><div class="qlh">最近紀錄（共 ${L.length} 筆）</div>${log||'<div class="muted">還沒有紀錄</div>'}</div>`;
+  m.innerHTML=`<div class="stk" id="teamSeg">${modeBar()}${board}</div>${sec(0)}${sec(1)}
+  <div class="qlog"><div class="qlh">最近紀錄（共 ${L.length} 筆）・點錯可以按 ✕ 刪除或上方「↶ 復原」</div>${log||'<div class="muted">還沒有紀錄</div>'}</div>`;
+  m.querySelectorAll('[data-real]').forEach(x=>x.onchange=()=>{(g.real??={})[x.dataset.real]=x.value===''?'':Math.max(0,parseInt(x.value,10)||0);save();render()});
   $('#teamSeg').style.top=$('#top').offsetHeight+'px'}
 function addStat(gid,pid,k){const r=rec(gid,pid,true);r.st=r.st||{};r.st[k]=(r.st[k]||0)+1;if(r.dnp)r.dnp=false;(S.log[gid]??=[]).push([pid,k,Date.now()]);save();return r}
 function removeLog(gid,i){const L=S.log[gid];if(!L||!L[i])return null;const [pid,k]=L[i];const r=rec(gid,pid);if(r&&r.st&&r.st[k]>0)r.st[k]--;L.splice(i,1);save();return [pid,k]}
@@ -579,6 +601,7 @@ const A={
  qp:el=>{const id=el.dataset.id;if(V.qa)return qRecord(id,V.qa);V.qp=V.qp===id?null:id;render()},
  qa:el=>{const k=el.dataset.v;if(V.qp)return qRecord(V.qp,k);V.qa=V.qa===k?null:k;render()},
  qclr:()=>{V.qp=V.qa=null;render()},
+ qs:el=>{const pid=el.dataset.p,k=el.dataset.k;addStat(V.game,pid,k);const p=player(pid);render();toast(`✓ #${p.no} ${p.name}　${statLabel(k)}`)},
  qlu:el=>{V.side=+el.dataset.v;lineupForm()},
  qdel:el=>{const x=removeLog(V.game,+el.dataset.v);render();if(x)toast(`已刪除：${player(x[0])?.name||''} ${statLabel(x[1])}`)},
  stat:el=>{const pid=el.dataset.p,k=el.dataset.k;let r=rec(V.game,pid,true);r.st=r.st||{};
