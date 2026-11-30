@@ -486,7 +486,7 @@ function vSettings(m){setTop('設定與備份');
   m.innerHTML=`<div class="set">
   <div class="card"><h3>匯出（可用 Excel 開啟）</h3><p class="muted small">目前共 ${S.teams.length} 隊、${S.players.length} 位球員、${S.games.length} 場比賽、${nr} 筆評分。</p>
    <div class="row"><button class="btn pri" data-act="exportSum">球員總表（平均）</button><button class="btn" data-act="exportDetail">每場評分明細</button></div></div>
-  <div class="card"><h3>加入名單（保留評分）</h3><p class="muted small">選名單檔，只會<b>新增還沒有的隊伍和球員</b>，原本的評分、數據、賽程都不會動。已經有的隊伍不會重複。</p>
+  <div class="card"><h3>加入名單（保留評分）</h3><p class="muted small">選名單檔，只會<b>新增還沒有的隊伍、球員和賽程</b>，原本的評分、數據、賽程都不會動。已經有的隊伍和比賽不會重複。</p>
    <div class="row"><button class="btn pri" data-act="merge">📥 加入名單檔</button><input type="file" id="mf" accept=".json,application/json" hidden></div></div>
   <div class="card"><h3>備份／還原</h3><p class="muted small">資料只存在這台 iPad 裡。建議每天比賽結束後按「下載備份檔」，存到「檔案」App 或 iCloud。換機或誤刪時用「還原」。</p>
    <div class="row"><button class="btn pri" data-act="backup">下載備份檔</button><button class="btn" data-act="restore">從備份檔還原</button><input type="file" id="rf" accept=".json,application/json" hidden></div></div>
@@ -504,13 +504,15 @@ function vSettings(m){setTop('設定與備份');
   $('#rf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d.teams))throw 0;
     if(confirm('用備份檔取代目前所有資料？')){S=Object.assign(blank(),d);save();toast('已還原');render()}}catch(err){alert('檔案格式不正確')}};rd.readAsText(f)};
   $('#mf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d.teams))throw 0;
-    const [nt,np]=mergeRoster(d);e.target.value='';render();alert(`已加入 ${nt} 隊、${np} 位球員。\n原本的評分與數據都保留。`)}catch(err){alert('檔案格式不正確')}};rd.readAsText(f)}}
-function mergeRoster(d){let nt=0,np=0;const idMap={};
+    const [nt,np,ng]=mergeRoster(d);e.target.value='';render();alert(`已加入 ${nt} 隊、${np} 位球員${ng?`、${ng} 場比賽`:''}。\n原本的評分與數據都保留。`)}catch(err){alert('檔案格式不正確')}};rd.readAsText(f)}}
+function mergeRoster(d){let nt=0,np=0,ng=0;const idMap={};
   (d.groups||[]).forEach(g=>{if(!S.groups.includes(g))S.groups.push(g)});
   d.teams.forEach(t=>{if(!S.groups.includes(t.group))S.groups.push(t.group);let e=S.teams.find(x=>x.group===t.group&&x.name===t.name);if(!e){e={id:uid(),name:t.name,group:t.group};S.teams.push(e);nt++}idMap[t.id]=e.id});
   (d.players||[]).forEach(p=>{const tid=idMap[p.teamId];if(!tid||S.players.some(x=>x.teamId===tid&&x.name===p.name))return;S.players.push({...p,id:uid(),teamId:tid});np++});
+  (d.games||[]).forEach(g=>{if(!g.date||S.games.some(x=>x.date===g.date&&(x.time||'')===(g.time||'')&&x.group===g.group&&(x.no||'')===(g.no||'')))return;
+    S.games.push({no:g.no||'',date:g.date,time:g.time||'',group:g.group,teamA:idMap[g.teamA]||'',teamB:idMap[g.teamB]||'',labelA:g.labelA||'',labelB:g.labelB||'',note:g.note||'',id:uid()});ng++});
   if(d.groups){const order=[...d.groups,...S.groups.filter(g=>!d.groups.includes(g))];S.groups=order.filter(g=>d.groups.includes(g)||S.teams.some(t=>t.group===g))}
-  save();return [nt,np]}
+  save();return [nt,np,ng]}
 
 /* ---------- 匯出 ---------- */
 const csvC=v=>{const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
