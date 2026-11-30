@@ -255,7 +255,7 @@ function render(){const cur=V.view==='rate'?'games':V.view;document.body.classNa
 /* ---------- 賽程 ---------- */
 function vGames(m){setTop('賽程與評分','',`<button class="btn pri" data-act="gameNew">＋ 新增比賽</button>`);
   if(!S.teams.length){m.innerHTML=empty('還沒有隊伍名單','有名單檔的話，到「設定備份」→「從備份檔還原」匯入；或到「名單」自己新增隊伍與球員。','<div class="row" style="justify-content:center"><button class="btn pri" data-act="go" data-v="settings">匯入名單檔</button><button class="btn" data-act="loadAokc">⚡ 載入 AOKC 2026</button><button class="btn" data-act="go" data-v="roster">前往名單</button></div>');return}
-  if(!S.games.length){m.innerHTML=empty('還沒有比賽','按右上角「新增比賽」，選日期與對戰兩隊。');return}
+  if(!S.games.length){m.innerHTML=empty('還沒有比賽','按右上角「新增比賽」，選日期與對戰兩隊。',aokcBtn());return}
   const by={};[...S.games].sort(gameSort).forEach(g=>(by[g.date]??=[]).push(g));
   const today=iso(new Date());
   m.innerHTML=Object.entries(by).map(([d,gs])=>`<h3 class="date" id="d-${d}">${fmtDate(d)}${d===today?' <span class="badge">今天</span>':''}</h3><div class="glist">${gs.map(gameCard).join('')}</div>`).join('');
@@ -361,11 +361,12 @@ function statBody(r,pid){const o=(r&&r.st)||{};let h='<div class="sgrid">';
   return h+`</div><div class="ssum" id="ss-${pid}">${sumTxt(r)}</div>`}
 
 /* ---------- 名單 ---------- */
+const aokcBtn=()=>S.teams.some(t=>t.group==='AOKC 2026')?'':'<button class="btn pri" data-act="loadAokc">⚡ 載入 AOKC 2026 名單與賽程</button>';
 function vRoster(m){if(!S.groups.includes(V.group))V.group=S.groups[0]||'';
   setTop('球員名單','',`<button class="btn pri" data-act="teamNew">＋ 新增隊伍</button>`);
   const tabs=`<div class="seg scroll">${S.groups.map(gp=>`<button class="${gp===V.group?'on':''}" data-act="grp" data-v="${esc(gp)}">${esc(gp)} <small class="muted">${S.teams.filter(t=>t.group===gp).length}隊</small></button>`).join('')}</div>`;
   const ts=S.teams.filter(t=>t.group===V.group);
-  m.innerHTML=tabs+(ts.length?ts.map(t=>{const ps=playersOf(t.id);const open=V.open[t.id];
+  m.innerHTML=(aokcBtn()?`<div class="card hint">還沒有 AOKC 2026 的名單。${aokcBtn()}</div>`:'')+tabs+(ts.length?ts.map(t=>{const ps=playersOf(t.id);const open=V.open[t.id];
     return `<div class="card team"><div class="th" data-act="tog" data-id="${t.id}"><b>${esc(t.name)}</b><span class="muted small">${ps.length} 人（女 ${ps.filter(p=>p.gender==='F').length}／男 ${ps.filter(p=>p.gender==='M').length}）</span><span class="sp"></span><span>${open?'▾':'▸'}</span></div>
     ${open?`<div class="plist">${ps.map(p=>`<div class="prow g${p.gender||''}"><span class="no">${esc(p.no)}</span>${gSpan(p.gender)}<span class="nm2">${esc(p.name)}</span><span class="muted small">${esc(p.pos||'')}</span>${S.pnotes[p.id]?`<span class="muted small">📝</span>`:''}<span class="sp"></span><button class="icon" data-act="pEdit" data-id="${p.id}">編輯</button></div>`).join('')||'<div class="muted pad">尚無球員</div>'}
     <div class="row"><button class="btn sm" data-act="pNew" data-id="${t.id}">＋ 球員</button><button class="btn sm" data-act="paste" data-id="${t.id}">📋 貼上名單</button><span class="sp"></span><button class="btn sm" data-act="teamEdit" data-id="${t.id}">隊伍設定</button></div></div>`:''}</div>`}).join(''):empty('這個組別還沒有隊伍','按右上角「新增隊伍」，再用「貼上名單」從報名表複製進來。'))}
