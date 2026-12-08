@@ -1456,11 +1456,11 @@
                       "date":  "2026-12-08",
                       "time":  "12:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t11",
                       "labelA":  "C組第3",
                       "labelB":  "C組第4",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g17",
@@ -1468,11 +1468,11 @@
                       "date":  "2026-12-08",
                       "time":  "14:15",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t4",
+                      "teamB":  "aokc26t7",
                       "labelA":  "B組第3",
                       "labelB":  "B組第4",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g18",
@@ -1480,11 +1480,11 @@
                       "date":  "2026-12-08",
                       "time":  "16:00",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t9",
+                      "teamB":  "aokc26t6",
                       "labelA":  "C組第1",
                       "labelB":  "B組第2",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g19",
@@ -1492,11 +1492,11 @@
                       "date":  "2026-12-08",
                       "time":  "17:45",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t2",
+                      "teamB":  "aokc26t10",
                       "labelA":  "A組第2",
                       "labelB":  "C組第2",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g20",
@@ -1504,11 +1504,11 @@
                       "date":  "2026-12-08",
                       "time":  "19:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t1",
+                      "teamB":  "aokc26t5",
                       "labelA":  "A組第1",
                       "labelB":  "B組第1",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g21",
@@ -1516,11 +1516,11 @@
                       "date":  "2026-12-09",
                       "time":  "12:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t3",
                       "labelA":  "C組第3",
                       "labelB":  "A組第3",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g22",
@@ -1528,11 +1528,11 @@
                       "date":  "2026-12-09",
                       "time":  "14:15",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t11",
+                      "teamB":  "aokc26t4",
                       "labelA":  "C組第4",
                       "labelB":  "B組第3",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g23",
@@ -1540,11 +1540,11 @@
                       "date":  "2026-12-09",
                       "time":  "16:00",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t1",
+                      "teamB":  "aokc26t9",
                       "labelA":  "A組第1",
                       "labelB":  "C組第1",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g24",
@@ -1552,11 +1552,11 @@
                       "date":  "2026-12-09",
                       "time":  "17:45",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t2",
+                      "teamB":  "aokc26t5",
                       "labelA":  "A組第2",
                       "labelB":  "B組第1",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g25",
@@ -1564,11 +1564,11 @@
                       "date":  "2026-12-09",
                       "time":  "19:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t10",
+                      "teamB":  "aokc26t6",
                       "labelA":  "C組第2",
                       "labelB":  "B組第2",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g26",
@@ -1576,11 +1576,11 @@
                       "date":  "2026-12-10",
                       "time":  "12:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t7",
                       "labelA":  "C組第3",
                       "labelB":  "B組第4",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g27",
@@ -1588,11 +1588,11 @@
                       "date":  "2026-12-10",
                       "time":  "14:15",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t11",
+                      "teamB":  "aokc26t3",
                       "labelA":  "C組第4",
                       "labelB":  "A組第3",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g28",
@@ -1600,11 +1600,11 @@
                       "date":  "2026-12-10",
                       "time":  "16:00",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t5",
+                      "teamB":  "aokc26t9",
                       "labelA":  "B組第1",
                       "labelB":  "C組第1",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g29",
@@ -1612,11 +1612,11 @@
                       "date":  "2026-12-10",
                       "time":  "17:45",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t10",
+                      "teamB":  "aokc26t1",
                       "labelA":  "C組第2",
                       "labelB":  "A組第1",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g30",
@@ -1624,11 +1624,11 @@
                       "date":  "2026-12-10",
                       "time":  "19:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t6",
+                      "teamB":  "aokc26t2",
                       "labelA":  "B組第2",
                       "labelB":  "A組第2",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g31",
@@ -1636,11 +1636,11 @@
                       "date":  "2026-12-11",
                       "time":  "12:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t8",
+                      "teamB":  "aokc26t4",
                       "labelA":  "C組第3",
                       "labelB":  "B組第3",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g32",
@@ -1648,11 +1648,11 @@
                       "date":  "2026-12-11",
                       "time":  "14:15",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t3",
+                      "teamB":  "aokc26t7",
                       "labelA":  "A組第3",
                       "labelB":  "B組第4",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g33",
@@ -1660,11 +1660,11 @@
                       "date":  "2026-12-11",
                       "time":  "16:00",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t9",
+                      "teamB":  "aokc26t2",
                       "labelA":  "C組第1",
                       "labelB":  "A組第2",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g34",
@@ -1672,11 +1672,11 @@
                       "date":  "2026-12-11",
                       "time":  "17:45",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t5",
+                      "teamB":  "aokc26t10",
                       "labelA":  "B組第1",
                       "labelB":  "C組第2",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g35",
@@ -1684,11 +1684,11 @@
                       "date":  "2026-12-11",
                       "time":  "19:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t6",
+                      "teamB":  "aokc26t1",
                       "labelA":  "B組第2",
                       "labelB":  "A組第1",
-                      "note":  "第二階段"
+                      "note":  "E組（爭冠）"
                   },
                   {
                       "id":  "aokc26g36",
@@ -1696,11 +1696,11 @@
                       "date":  "2026-12-12",
                       "time":  "09:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t11",
+                      "teamB":  "aokc26t7",
                       "labelA":  "C組第4",
                       "labelB":  "B組第4",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g37",
@@ -1708,11 +1708,11 @@
                       "date":  "2026-12-12",
                       "time":  "11:15",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t4",
+                      "teamB":  "aokc26t3",
                       "labelA":  "B組第3",
                       "labelB":  "A組第3",
-                      "note":  "第二階段"
+                      "note":  "F組（第7–11名）"
                   },
                   {
                       "id":  "aokc26g38",

@@ -278,7 +278,7 @@ function render(){const cur=V.view==='rate'?'games':V.view;document.body.classNa
   ({games:vGames,rate:vRate,roster:vRoster,overview:vOverview,board:vBoard,settings:vSettings})[V.view]($('#main'))}
 
 /* ---------- 賽程 ---------- */
-function vGames(m){setTop('賽程與評分','',`<button class="btn pri" data-act="gameNew">＋ 新增比賽</button>`);
+function vGames(m){setTop('賽程與評分','',`${S.teams.some(t=>t.group==='AOKC 2026')?'<button class="btn" data-act="loadAokc">🔄 更新 AOKC 賽程</button>':''}<button class="btn pri" data-act="gameNew">＋ 新增比賽</button>`);
   if(!S.teams.length){m.innerHTML=empty('還沒有隊伍名單','有名單檔的話，到「設定備份」→「從備份檔還原」匯入；或到「名單」自己新增隊伍與球員。','<div class="row" style="justify-content:center"><button class="btn pri" data-act="go" data-v="settings">匯入名單檔</button><button class="btn" data-act="loadAokc">⚡ 載入 AOKC 2026</button><button class="btn" data-act="go" data-v="roster">前往名單</button></div>');return}
   if(!S.games.length){m.innerHTML=empty('還沒有比賽','按右上角「新增比賽」，選日期與對戰兩隊。',aokcBtn());return}
   const by={};[...S.games].sort(gameSort).forEach(g=>(by[g.date]??=[]).push(g));
@@ -573,14 +573,15 @@ function vSettings(m){setTop('設定與備份');
     if(confirm('用備份檔取代目前所有資料？')){S=Object.assign(blank(),d);save();toast('已還原');render()}}catch(err){alert('檔案格式不正確')}};rd.readAsText(f)};
   $('#mf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d.teams))throw 0;
     const [nt,np,ng]=mergeRoster(d);e.target.value='';render();alert(`已加入 ${nt} 隊、${np} 位球員${ng?`、${ng} 場比賽`:''}。\n原本的評分與數據都保留。`)}catch(err){alert('檔案格式不正確')}};rd.readAsText(f)}}
-function mergeRoster(d){let nt=0,np=0,ng=0;const idMap={};
+function mergeRoster(d){let nt=0,np=0,ng=0,ug=0;const idMap={};
   (d.groups||[]).forEach(g=>{if(!S.groups.includes(g))S.groups.push(g)});
   d.teams.forEach(t=>{if(!S.groups.includes(t.group))S.groups.push(t.group);let e=S.teams.find(x=>x.group===t.group&&x.name===t.name);if(!e){e={id:uid(),name:t.name,group:t.group};S.teams.push(e);nt++}idMap[t.id]=e.id});
   (d.players||[]).forEach(p=>{const tid=idMap[p.teamId];if(!tid||S.players.some(x=>x.teamId===tid&&x.name===p.name))return;S.players.push({...p,id:uid(),teamId:tid});np++});
-  (d.games||[]).forEach(g=>{if(!g.date||S.games.some(x=>x.date===g.date&&(x.time||'')===(g.time||'')&&x.group===g.group&&(x.no||'')===(g.no||'')))return;
+  (d.games||[]).forEach(g=>{if(!g.date)return;const ex=S.games.find(x=>x.date===g.date&&(x.time||'')===(g.time||'')&&x.group===g.group&&(x.no||'')===(g.no||''));
+    if(ex){let ch=0;[['teamA',idMap[g.teamA]],['teamB',idMap[g.teamB]]].forEach(([k,v])=>{if(v&&!ex[k]){ex[k]=v;ch=1}});if(ch){if(g.note)ex.note=g.note;ug++}return}
     S.games.push({no:g.no||'',date:g.date,time:g.time||'',group:g.group,teamA:idMap[g.teamA]||'',teamB:idMap[g.teamB]||'',labelA:g.labelA||'',labelB:g.labelB||'',note:g.note||'',id:uid()});ng++});
   if(d.groups){const order=[...d.groups,...S.groups.filter(g=>!d.groups.includes(g))];S.groups=order.filter(g=>d.groups.includes(g)||S.teams.some(t=>t.group===g))}
-  save();return [nt,np,ng]}
+  save();return [nt,np,ng,ug]}
 
 /* ---------- 匯出 ---------- */
 const csvC=v=>{const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
@@ -699,7 +700,7 @@ const A={
  restore:()=>$('#rf').click(),
  merge:()=>$('#mf').click(),
  loadAokc:async()=>{try{const d=await fetch('./aokc2026.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-   const [nt,np,ng]=mergeRoster(d);V.group='AOKC 2026';V.view='roster';render();alert(nt||np||ng?`已加入 ${nt} 隊、${np} 位球員、${ng} 場比賽。\n原本的評分與數據都保留。\n名單在「名單」頁的「AOKC 2026」分頁。`:'AOKC 2026 名單和賽程之前已經載入過了。')}catch(e){alert('載入失敗，請確認網路連線後再試一次。')}},
+   const [nt,np,ng,ug]=mergeRoster(d);if(nt||np){V.group='AOKC 2026';V.view='roster'}render();alert(nt||np||ng||ug?`已加入 ${nt} 隊、${np} 位球員、${ng} 場比賽${ug?`，更新 ${ug} 場比賽的對戰隊伍`:''}。\n原本的評分與數據都保留。`:'AOKC 2026 名單和賽程已經是最新的了。')}catch(e){alert('載入失敗，請確認網路連線後再試一次。')}},
  grpAdd:()=>{const n=(prompt('新組別名稱')||'').trim();if(!n)return;if(S.groups.includes(n))return alert('已有這個組別');S.groups.push(n);save();render()},
  grpRen:el=>{const i=+el.dataset.v,o=S.groups[i];const n=(prompt('組別新名稱',o)||'').trim();if(!n||n===o)return;S.groups[i]=n;S.teams.forEach(t=>{if(t.group===o)t.group=n});S.games.forEach(g=>{if(g.group===o)g.group=n});save();render()},
  grpDel:el=>{const i=+el.dataset.v,o=S.groups[i];if(S.teams.some(t=>t.group===o))return alert('這個組別還有隊伍，請先刪除或移動隊伍');S.groups.splice(i,1);save();render()},
