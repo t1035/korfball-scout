@@ -357,10 +357,11 @@ function micStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
   V._rec=r;V.mic=true;V.vlast=null;try{r.start()}catch(e){}render()}
 function micStop(){V.mic=false;try{V._rec&&V._rec.stop()}catch(e){}render()}
 const teamScore=(g,tid)=>tid?S.players.filter(p=>p.teamId===tid).reduce((a,p)=>a+sumStat((rec(g.id,p.id)||{}).st).made,0):0;
+const teamGA=(g,tid)=>tid?S.players.filter(p=>p.teamId===tid).reduce((a,p)=>a+(((rec(g.id,p.id)||{}).st||{}).ga||0),0):0;
 function vQuick(m,g){
-  const sc=[teamScore(g,g.teamA),teamScore(g,g.teamB)],real=g.real||{},has=i=>real[i]!==undefined&&real[i]!=='';
+  const mk=[teamScore(g,g.teamA),teamScore(g,g.teamB)],ga=[teamGA(g,g.teamA),teamGA(g,g.teamB)],sc=[0,1].map(i=>Math.max(mk[i],ga[1-i])),byGA=[0,1].map(i=>ga[1-i]>mk[i]),real=g.real||{},has=i=>real[i]!==undefined&&real[i]!=='';
   const diff=[0,1].map(i=>has(i)?(+real[i])-sc[i]:0),chk=has(0)||has(1);
-  const board=`<div class="qsb">${[0,1].map(i=>`<div class="qsbt t${i}"><span class="nm">${sideName(g,i)}</span><b>${sc[i]}</b><label>現場<input type="number" inputmode="numeric" min="0" data-real="${i}" value="${has(i)?esc(String(real[i])):''}" placeholder="–"></label>${has(i)?(diff[i]===0?'<span class="ok">✓ 相符</span>':`<span class="bad">${diff[i]>0?'少記 '+diff[i]:'多記 '+(-diff[i])} 球</span>`):''}</div>`).join('<span class="qsbc">:</span>')}</div>`;
+  const board=`<div class="qsb">${[0,1].map(i=>`<div class="qsbt t${i}"><span class="nm">${sideName(g,i)}</span><b>${sc[i]}</b>${byGA[i]?'<small class="muted" style="font-size:11px">（依失分）</small>':''}<label>現場<input type="number" inputmode="numeric" min="0" data-real="${i}" value="${has(i)?esc(String(real[i])):''}" placeholder="–"></label>${has(i)?(diff[i]===0?'<span class="ok">✓ 相符</span>':`<span class="bad">${diff[i]>0?'少記 '+diff[i]:'多記 '+(-diff[i])} 球</span>`):''}</div>`).join('<span class="qsbc">:</span>')}</div>`;
   const ps=tid=>{const lu=lineup(g.id,tid).map(player).filter(p=>p&&p.teamId===tid),oc=lu.length&&!V.qAll;let list=oc?lu:playersOf(tid);
     if(V.qOnly)list=list.filter(p=>S.watch.includes(p.id));return oc&&luCustom(g.id,tid)?list:list.sort(luSort)};
   const head=`<div class="qr qh"><div class="qn"></div><div class="qg">${STATS.map(s=>`<span>${s.s}</span>`).join('')}</div></div>`;
