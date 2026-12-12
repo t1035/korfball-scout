@@ -1720,8 +1720,8 @@
                       "date":  "2026-12-12",
                       "time":  "13:00",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t10",
+                      "teamB":  "aokc26t6",
                       "labelA":  "E組第5",
                       "labelB":  "E組第6",
                       "note":  "第5/6名"
@@ -1732,8 +1732,8 @@
                       "date":  "2026-12-12",
                       "time":  "14:45",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t5",
+                      "teamB":  "aokc26t2",
                       "labelA":  "E組第3",
                       "labelB":  "E組第4",
                       "note":  "季軍賽"
@@ -1744,8 +1744,8 @@
                       "date":  "2026-12-12",
                       "time":  "16:30",
                       "group":  "AOKC 2026",
-                      "teamA":  "",
-                      "teamB":  "",
+                      "teamA":  "aokc26t1",
+                      "teamB":  "aokc26t9",
                       "labelA":  "E組第1",
                       "labelB":  "E組第2",
                       "note":  "冠軍賽"
